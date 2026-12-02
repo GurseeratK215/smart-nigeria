@@ -1,30 +1,23 @@
-import { cn } from "@/lib/utils";
-import "./globals.css";
 import type { Metadata } from "next";
-import { Lexend } from "next/font/google";
-import Navbar from "@/components/Navbar";
-import { Provider } from "@/components/Providers";
-import { Toaster } from "@/components/ui/toaster";
-
-const lexend = Lexend({ subsets: ["latin"] });
+import Link from "next/link";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Learning Journey",
+  title: "SmartNigeria",
+  description: "Generate short, practical courses that work on slow connections.",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={cn(lexend.className, "antialiased min-h-screen pt-16")}>
-        <Provider>
-          <Navbar />
-          {children}
-          <Toaster />
-        </Provider>
+      <body className="min-h-screen">
+        <header className="border-b border-line">
+          <nav className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
+            <Link href="/" className="font-semibold text-brand">SmartNigeria</Link>
+            <Link href="/#my-courses" className="text-sm text-muted hover:text-ink">My courses</Link>
+          </nav>
+        </header>
+        <main className="mx-auto max-w-3xl px-4 py-8">{children}</main>
       </body>
     </html>
   );

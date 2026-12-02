@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package smartnigeria.v1;
+
+// Recommends the next course for a learner from their grade and course history.
+service RecommendationService {
+  rpc GetRecommendations(GetRecommendationsRequest) returns (GetRecommendationsResponse);
+}
+
+message GetRecommendationsRequest {
+  string student_id = 1;
+  // Most recent grade, 0 to 100.
+  float grade = 2;
+  // Titles of courses the learner already generated or completed.
+  repeated string completed_courses = 3;
+  // Optional explicit interest. When empty, interests are inferred from completed_courses.
+  string interest = 4;
+  // Maximum number of recommendations to return. Defaults to 3.
+  uint32 limit = 5;
+}
+
+message Recommendation {
+  string course_id = 1;
+  string title = 2;
+  string level = 3;
+  string reason = 4;
+  float score = 5;
+}
+
+message GetRecommendationsResponse {
+  repeated Recommendation recommendations = 1;
+  repeated string inferred_interests = 2;
+}
