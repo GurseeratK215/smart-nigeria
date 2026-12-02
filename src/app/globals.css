@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #13221a;
+  --color-muted: #55665c;
+  --color-paper: #fbfaf6;
+  --color-line: #dfe3dc;
+  --color-brand: #0b7a43;
+  --color-brand-dark: #075c32;
+}
+
+html { background: var(--color-paper); color: var(--color-ink); }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
